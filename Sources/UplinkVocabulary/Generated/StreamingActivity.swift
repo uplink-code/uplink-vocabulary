@@ -30,7 +30,7 @@ public struct StreamingActivity: VocabularyEntity {
 
     /// Provider-stable identifier for the profile (Netflix profile GUID, Spotify username, etc.). Kept as a string to accommodate providers with non-numeric IDs.
     public let profileId: String
-    /// Display name the provider shows for this profile ('Scott', 'Kids'). Empty when the provider doesn't expose it (single-profile services).
+    /// Display name the provider shows for this profile ('Alex', 'Kids'). Empty when the provider doesn't expose it (single-profile services).
     public let profileName: String?
     /// Timestamp of the most-recent content-consumption event for this profile, provider-formatted (usually ISO-8601). Convenient for sorting; equal to `recentWatches[0].watchedAt` when watches is non-empty.
     public let lastWatchedAt: String?

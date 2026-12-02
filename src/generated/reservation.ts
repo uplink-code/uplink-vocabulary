@@ -72,7 +72,7 @@ export const ReservationSchema = z
     confirmationCode: z
       .string()
       .describe(
-        "Provider confirmation or record locator ('K7X2QW', '3298117742'). Kept as a string.",
+        "Provider confirmation or record locator ('ABC123', '1234567890'). Kept as a string.",
       ),
     kind: ReservationKindSchema,
     status: z

@@ -73,7 +73,7 @@ public struct HotelStay: Codable, Hashable, Sendable {
 public struct Reservation: VocabularyEntity {
     public static let vocabularyType = "uplink:Reservation/v1"
 
-    /// Provider confirmation or record locator ('K7X2QW', '3298117742'). Kept as a string.
+    /// Provider confirmation or record locator ('ABC123', '1234567890'). Kept as a string.
     public let confirmationCode: String
     /// What was booked. Flights carry `segments`; hotels carry `stay`.
     public let kind: ReservationKind

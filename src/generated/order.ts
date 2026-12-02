@@ -96,7 +96,7 @@ export const OrderSchema = z
     sourceId: z
       .string()
       .describe(
-        "Provider order identifier, kept verbatim as a string (e.g. '112-2049481-5921830'). Stable for the life of the order; use it to dedupe across refreshes.",
+        "Provider order identifier, kept verbatim as a string (e.g. '123-4567890-1234567'). Stable for the life of the order; use it to dedupe across refreshes.",
       ),
     merchant: z
       .string()

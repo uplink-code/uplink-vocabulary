@@ -53,7 +53,7 @@ export const StreamingActivitySchema = z
       .string()
       .optional()
       .describe(
-        "Display name the provider shows for this profile ('Scott', 'Kids'). Empty when the provider doesn't expose it (single-profile services).",
+        "Display name the provider shows for this profile ('Alex', 'Kids'). Empty when the provider doesn't expose it (single-profile services).",
       ),
     lastWatchedAt: z
       .string()

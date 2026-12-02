@@ -13,7 +13,7 @@
     },
     "profileName": {
       "type": "string",
-      "description": "Display name the provider shows for this profile ('Scott', 'Kids'). Empty when the provider doesn't expose it (single-profile services)."
+      "description": "Display name the provider shows for this profile ('Alex', 'Kids'). Empty when the provider doesn't expose it (single-profile services)."
     },
     "lastWatchedAt": {
       "type": "string",

@@ -74,7 +74,7 @@ public struct OrderPayment: Codable, Hashable, Sendable {
 public struct Order: VocabularyEntity {
     public static let vocabularyType = "uplink:Order/v1"
 
-    /// Provider order identifier, kept verbatim as a string (e.g. '112-2049481-5921830'). Stable for the life of the order; use it to dedupe across refreshes.
+    /// Provider order identifier, kept verbatim as a string (e.g. '123-4567890-1234567'). Stable for the life of the order; use it to dedupe across refreshes.
     public let sourceId: String
     /// Merchant or storefront the order was placed with ('Amazon', 'Whole Foods Market', 'Walmart'). Free-form.
     public let merchant: String?
