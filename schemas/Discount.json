@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Discount/v1",
+  "title": "Discount",
+  "description": "A discount on an account: one it receives now or one it qualifies for, such as autopay, paperless billing, loyalty or bundle savings.",
+  "type": "object",
+  "required": ["description", "isApplied"],
+  "additionalProperties": false,
+  "properties": {
+    "description": {
+      "type": "string",
+      "description": "Discount name as the provider shows it (e.g. 'Auto Pay and Paper-Free Billing Discount')."
+    },
+    "amount": {
+      "type": "string",
+      "description": "Savings per `period`, human-formatted with currency (e.g. '$10.00')."
+    },
+    "period": {
+      "type": "string",
+      "description": "How often the savings apply, free-form (e.g. 'monthly', 'annual', 'per bill')."
+    },
+    "isApplied": {
+      "type": "boolean",
+      "description": "Whether the account receives the discount now."
+    },
+    "isEligible": {
+      "type": "boolean",
+      "description": "Whether the account qualifies for a discount it does not receive yet."
+    },
+    "requirement": {
+      "type": "string",
+      "description": "What the account must do to get it (e.g. 'Enroll in autopay')."
+    },
+    "actionUrl": {
+      "type": "string",
+      "description": "Provider page where the user can act on it."
+    },
+    "subjectId": {
+      "type": "string",
+      "description": "The line, meter or policy it applies to. Absent when it applies to the whole account."
+    }
+  }
+}

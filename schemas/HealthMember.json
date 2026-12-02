@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:HealthMember/v1",
+  "title": "HealthMember",
+  "description": "A person covered by a health plan: the subscriber or a dependent.",
+  "type": "object",
+  "required": ["memberIdentifier", "firstName", "lastName", "isSubscriber"],
+  "additionalProperties": false,
+  "properties": {
+    "memberIdentifier": {
+      "type": "string",
+      "description": "Carrier-issued member id. Stable across refreshes."
+    },
+    "firstName": {
+      "type": "string"
+    },
+    "lastName": {
+      "type": "string"
+    },
+    "dateOfBirth": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 date (YYYY-MM-DD)."
+    },
+    "gender": {
+      "type": "string",
+      "description": "Carrier-reported gender code (e.g. 'F', 'M')."
+    },
+    "isSubscriber": {
+      "type": "boolean",
+      "description": "True for the plan subscriber; false for dependents."
+    },
+    "relationshipCode": {
+      "type": "string",
+      "description": "Carrier code for the member's coverage or relationship to the subscriber (e.g. 'MEDICAL', 'SPOUSE')."
+    }
+  }
+}

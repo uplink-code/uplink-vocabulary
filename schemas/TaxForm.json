@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:TaxForm/v1",
+  "title": "TaxForm",
+  "description": "A tax form issued to the user (W-2 today), as the original document. Emitted by payroll connectors; box values are not parsed out.",
+  "type": "object",
+  "required": ["id", "formType", "file"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable identifier from the source system. Uniquely identifies the form across refreshes."
+    },
+    "formType": {
+      "title": "TaxFormKind",
+      "type": "string",
+      "enum": ["W-2"],
+      "description": "IRS form type. Grows as connectors add more (1099-NEC, W-2c, ...)."
+    },
+    "taxYear": {
+      "type": "integer",
+      "description": "Tax year the form reports on (e.g. 2025)."
+    },
+    "file": {
+      "$ref": "uplink:FileReference/v1",
+      "description": "The form as issued, typically a PDF."
+    }
+  }
+}

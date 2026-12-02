@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:StreamingActivity/v1",
+  "title": "StreamingActivity",
+  "description": "Content-consumption snapshot for one profile on a streaming service (Netflix profile, Spotify listening context, HBO viewer, YouTube watch history). Groups the recent watches/listens under the profile they belong to so consumers can render per-profile detail without joining flat lists client-side.",
+  "type": "object",
+  "required": ["profileId", "recentWatches"],
+  "additionalProperties": false,
+  "properties": {
+    "profileId": {
+      "type": "string",
+      "description": "Provider-stable identifier for the profile (Netflix profile GUID, Spotify username, etc.). Kept as a string to accommodate providers with non-numeric IDs."
+    },
+    "profileName": {
+      "type": "string",
+      "description": "Display name the provider shows for this profile ('Scott', 'Kids'). Empty when the provider doesn't expose it (single-profile services)."
+    },
+    "lastWatchedAt": {
+      "type": "string",
+      "description": "Timestamp of the most-recent content-consumption event for this profile, provider-formatted (usually ISO-8601). Convenient for sorting; equal to `recentWatches[0].watchedAt` when watches is non-empty."
+    },
+    "recentWatches": {
+      "type": "array",
+      "description": "Recent content-consumption events, most-recent first. Providers cap this differently — consumers should not treat the array length as the total lifetime count. Length 0 is legal (fresh profile, never watched anything).",
+      "items": {
+        "title": "StreamingWatch",
+        "required": ["title"],
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Primary title of the content (series title for episodes, movie title for movies)."
+          },
+          "episodeTitle": {
+            "type": "string",
+            "description": "Episode title when the content is a series episode. Absent for movies / single-item content."
+          },
+          "seasonDescriptor": {
+            "type": "string",
+            "description": "Provider-formatted season/episode label ('Season 3: Episode 5', 'S3:E5'). Free-form because providers format inconsistently."
+          },
+          "contentId": {
+            "type": "string",
+            "description": "Provider-stable identifier for the specific piece of content watched. Kept as string for the same reason `profileId` is."
+          },
+          "seriesId": {
+            "type": "string",
+            "description": "Provider-stable identifier for the parent series (when the watched content is an episode). Absent for movies."
+          },
+          "watchedAt": {
+            "type": "string",
+            "description": "Timestamp of this consumption event, provider-formatted."
+          }
+        }
+      }
+    }
+  }
+}

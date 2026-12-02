@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Policy/v1",
+  "title": "Policy",
+  "description": "A single insurance policy on a customer account. Vertical-agnostic: works for auto, home, renters, life, umbrella, boat, RV, etc. The `kind` field carries the line of business.",
+  "type": "object",
+  "required": ["id", "kind", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Carrier-issued policy number. Stable identifier."
+    },
+    "kind": {
+      "type": "string",
+      "description": "Line of business (e.g. 'Auto', 'Home', 'Renters', 'Umbrella'). Free-form — carriers name lines differently."
+    },
+    "status": {
+      "type": "string",
+      "description": "Human-readable policy status (e.g. 'Active', 'Cancelled', 'Pending renewal')."
+    },
+    "premium": {
+      "type": "string",
+      "description": "Human-formatted total policy premium for the current term (e.g. '$734.00'). Includes currency."
+    },
+    "effectiveDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Start of the current policy term."
+    },
+    "expirationDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "End of the current policy term. Auto-renewal typically kicks in around this date."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Canonical policy management URL on the carrier's site, if applicable."
+    },
+    "coverages": {
+      "type": "array",
+      "description": "Coverage line items on this policy. Includes both policy-level items (roadside, umbrella liability) and subject-scoped items (per-vehicle collision, per-dwelling dwelling coverage). Distinguish via `Coverage.subjectId`: nil means policy-level.",
+      "items": { "$ref": "uplink:Coverage/v1" }
+    },
+    "drivers": {
+      "type": "array",
+      "description": "Drivers listed on the policy (auto lines).",
+      "items": {
+        "title": "Driver",
+        "type": "object",
+        "required": ["fullName"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Carrier-issued driver id."
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "Carrier's role label (e.g. 'Named insured', 'Excluded driver')."
+          },
+          "status": {
+            "type": "string"
+          },
+          "licenseState": {
+            "type": "string"
+          },
+          "addDate": {
+            "type": "string",
+            "description": "When the driver was added to the policy. Provider-formatted."
+          }
+        }
+      }
+    },
+    "address": {
+      "$ref": "uplink:PostalAddress/v1",
+      "description": "Mailing or risk address on the policy."
+    },
+    "loyalty": {
+      "title": "PolicyLoyalty",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Carrier loyalty tier for the policyholder (e.g. Progressive's 'Diamond').",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "deductibleSavingsBank": {
+      "title": "DeductibleSavingsBank",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Safe-driver deductible reduction program state, when the carrier offers one.",
+      "properties": {
+        "balance": {
+          "type": "string",
+          "description": "Banked amount, human-formatted with currency."
+        },
+        "deductible": {
+          "type": "string",
+          "description": "Deductible the balance applies to, human-formatted with currency."
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "enrolled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

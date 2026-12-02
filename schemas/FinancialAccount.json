@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:FinancialAccount/v1",
+  "title": "FinancialAccount",
+  "description": "An account held at a financial institution: a bank deposit account, credit card, loan or investment account. Modelled on Plaid's Account so it generalizes across institutions. Money is numeric with an ISO 4217 currency code.",
+  "type": "object",
+  "required": ["id", "name", "type"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Provider-stable account identifier. Stable across refreshes; transactions reference it as accountId."
+    },
+    "name": {
+      "type": "string",
+      "description": "Account name the institution or the user gave it (e.g. 'TOTAL CHECKING', 'Sapphire Preferred')."
+    },
+    "officialName": {
+      "type": "string",
+      "description": "The institution's official product name, when it differs from name."
+    },
+    "mask": {
+      "type": "string",
+      "description": "Last 2-4 characters of the account number as the institution displays it (e.g. '1234')."
+    },
+    "type": {
+      "title": "FinancialAccountType",
+      "type": "string",
+      "enum": ["depository", "credit", "loan", "investment", "other"],
+      "description": "Broad account category: depository (checking, savings), credit (cards), loan (mortgage, auto, student), investment (brokerage, retirement), or other."
+    },
+    "subtype": {
+      "type": "string",
+      "description": "Specific kind within type, free-form (e.g. 'checking', 'savings', 'credit card', 'mortgage', 'auto', '401k')."
+    },
+    "balances": {
+      "title": "FinancialAccountBalances",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["isoCurrencyCode"],
+      "properties": {
+        "current": {
+          "type": "number",
+          "description": "Total funds in the account, or the amount owed on a credit or loan account (positive means owed)."
+        },
+        "available": {
+          "type": "number",
+          "description": "Funds available to spend or withdraw, or remaining credit, as the institution reports it."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Credit limit on a credit account; overdraft limit on a deposit account when given."
+        },
+        "isoCurrencyCode": {
+          "type": "string",
+          "description": "ISO 4217 currency code of the balances (e.g. 'USD')."
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the institution last updated the balances, when it says."
+        }
+      }
+    },
+    "holderCategory": {
+      "title": "FinancialAccountHolderCategory",
+      "type": "string",
+      "enum": ["personal", "business"],
+      "description": "Whether the account is held personally or by a business, when the institution says."
+    },
+    "status": {
+      "type": "string",
+      "description": "Account state as the institution reports it, free-form (e.g. 'open', 'closed', 'restricted'). Absent when not shown."
+    }
+  }
+}

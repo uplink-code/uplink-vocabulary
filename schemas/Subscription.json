@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Subscription/v1",
+  "title": "Subscription",
+  "description": "Current subscription state for a service (Netflix, Spotify, HBO, YouTube Premium, etc.). Captures the tier the account is on, its status, pending changes (cancel / pause / plan-switch), and the plan menu the account is eligible to switch to. Vertical-agnostic across streaming / SaaS / periodicals.",
+  "type": "object",
+  "required": ["status"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "description": "Current lifecycle status. Free-form (providers use different vocab: 'active', 'cancelled', 'paused', 'trial', 'past_due', 'former_member'). Consumers should map to their own state machine."
+    },
+    "typeId": {
+      "type": "string",
+      "description": "Provider-stable plan identifier the account is currently on (e.g. 'standard-ads', 'premium', 'family_premium_v2'). Useful as a join key against `availablePlans[].id`."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable plan name ('Standard with ads', 'Premium', 'Duo Premium')."
+    },
+    "amount": {
+      "type": "string",
+      "description": "Provider-formatted price for the current plan (e.g. '$15.99', '€9.99/mo'). Cycle inferred by convention or `billingCycle` on `availablePlans`; consumers wanting a strict numeric price should parse."
+    },
+    "freeTrial": {
+      "type": "boolean",
+      "description": "Whether the account is currently in a promotional / free-trial period. Absent when the provider doesn't distinguish."
+    },
+    "availablePlans": {
+      "type": "array",
+      "description": "Plans the account is eligible to switch to right now. Excludes restricted (student, employee) plans the account can't qualify for. Empty when the provider doesn't expose a plan menu.",
+      "items": {
+        "title": "SubscriptionPlan",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Provider-stable plan id. Matches `Subscription.typeId` semantics."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable plan name."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Provider-formatted price."
+          },
+          "billingCycle": {
+            "type": "string",
+            "description": "'monthly' | 'annual' | provider-specific string. Free-form."
+          },
+          "features": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Provider-shape features map — free-form because features vary wildly by vertical (streaming quality, seat count, ad-supported flag, storage caps, ...)."
+          }
+        }
+      }
+    },
+    "usage": {
+      "title": "SubscriptionUsage",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional consumption-vs-limit snapshot for plans with quotas (family seat count, storage GB, minutes used). Omit for tier-only subscriptions with no numeric cap.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "What's being metered ('Premium accounts', 'Storage', 'Concurrent streams')."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max allowed under the current plan."
+        },
+        "used": {
+          "type": "number",
+          "description": "Current usage."
+        },
+        "unit": {
+          "type": "string",
+          "description": "'USERS' | 'GB' | 'STREAMS' | provider-specific. Free-form."
+        }
+      }
+    },
+    "pendingCancel": {
+      "title": "PendingCancel",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Set when the account has scheduled a cancellation that hasn't taken effect yet.",
+      "properties": {
+        "isPending": { "type": "boolean" },
+        "startDate": {
+          "type": "string",
+          "description": "Provider-formatted date the cancellation becomes effective."
+        }
+      }
+    },
+    "pendingPause": {
+      "title": "PendingPause",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Set when the account has scheduled a pause. Providers that don't offer pause omit this entirely.",
+      "properties": {
+        "isPending": { "type": "boolean" },
+        "endDate": {
+          "type": "string",
+          "description": "Provider-formatted date the pause is scheduled to end."
+        }
+      }
+    },
+    "pendingPlanChange": {
+      "title": "PendingPlanChange",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Set when the account has scheduled a plan switch that hasn't taken effect yet.",
+      "properties": {
+        "isPending": { "type": "boolean" },
+        "typeId": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "string" },
+        "startDate": {
+          "type": "string",
+          "description": "Provider-formatted date the new plan takes effect."
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "description": "Provider subscription id. Stable across refreshes."
+    },
+    "name": {
+      "type": "string",
+      "description": "Product name (e.g. 'Amazon Prime', 'Spotify Premium')."
+    },
+    "billingCycle": {
+      "type": "string",
+      "description": "Billing period (e.g. 'monthly', 'yearly'). Free-form."
+    },
+    "renewalDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Next renewal / charge date. Absent once cancelled."
+    },
+    "cancellationDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the subscription ended or will end."
+    },
+    "paymentMethod": {
+      "title": "SubscriptionPaymentMethod",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "description": "Instrument the subscription bills to, as the provider shows it.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Human-formatted summary ('Visa ending in 1234')."
+        },
+        "brand": { "type": "string" },
+        "lastFour": { "type": "string" }
+      }
+    },
+    "paymentHistory": {
+      "type": "array",
+      "description": "Past charges, most-recent first.",
+      "items": {
+        "title": "SubscriptionPayment",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Charge date. ISO 8601 when the provider gives a parseable date."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Charge amount, human-formatted with currency."
+          }
+        }
+      }
+    },
+    "providedBy": {
+      "type": "string",
+      "description": "Another plan or partner that includes or pays for this subscription (e.g. 'Google One', 'Verizon', 'Chase'). The user isn't billed for it directly; `amount` is their own cost when given."
+    },
+    "billedThrough": {
+      "type": "string",
+      "description": "Platform that collects the payment when it isn't the provider itself (e.g. 'Google Play', 'Apple', a mobile carrier). Where a cancel or card change happens."
+    },
+    "manageUrl": {
+      "type": "string",
+      "description": "Page where the user manages the subscription."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:PaymentMethod/v1",
+  "title": "PaymentMethod",
+  "description": "A payment instrument attached to an account — card, bank account, or third-party wallet. Vertical-agnostic: applies to subscription services (Netflix, Spotify), insurance, utilities, or anywhere a provider stores a means of billing.",
+  "type": "object",
+  "required": ["type", "isPrimary"],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "title": "PaymentMethodKind",
+      "type": "string",
+      "enum": ["card", "bank", "wallet"],
+      "description": "Kind of payment instrument. 'card' covers credit/debit; 'bank' is direct ACH or SEPA; 'wallet' covers third-party (PayPal, Google Play, Apple Pay, mobile carrier)."
+    },
+    "brand": {
+      "type": "string",
+      "description": "Card network or bank brand ('Visa', 'Mastercard', 'Amex', 'Chase'). Free-form so uncommon providers slot in without a schema bump."
+    },
+    "lastFour": {
+      "type": "string",
+      "description": "Last four digits of the account number, masked for display. Omit if the provider doesn't expose it."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-formatted summary the provider shows the user (e.g. 'Visa ending in 4242', 'Chase ····5678')."
+    },
+    "expiry": {
+      "type": "string",
+      "description": "Card expiry in MM/YY format when applicable. Absent for bank / wallet methods."
+    },
+    "partner": {
+      "type": "string",
+      "description": "Third-party partner brand for wallet methods (e.g. 'PayPal', 'Google Play', 'Verizon'). Omit for card / bank."
+    },
+    "isPrimary": {
+      "type": "boolean",
+      "description": "Whether this is the default payment method the provider will bill next. Exactly one payment method should be primary in a well-formed set; consumers can treat multiple-primary as an error to surface."
+    },
+    "heldBy": {
+      "type": "string",
+      "description": "Who holds the instrument when it isn't the signed-in user (e.g. 'Family organizer'). Absent for the user's own methods."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:AccountIdentity/v1",
+  "title": "AccountIdentity",
+  "description": "The profile of the signed-in account at a provider: who the account belongs to, as the provider shows it. Any field may be absent.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "accountId": {
+      "type": "string",
+      "description": "Provider id of the account (customer number, Google account id)."
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address on the account."
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Name as the provider displays it."
+    },
+    "firstName": {
+      "type": "string"
+    },
+    "lastName": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number on the account, as the provider formats it."
+    },
+    "address": {
+      "$ref": "uplink:PostalAddress/v1",
+      "description": "Postal or service address on the account."
+    }
+  }
+}

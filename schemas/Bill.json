@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Bill/v1",
+  "title": "Bill",
+  "description": "Recurring billing snapshot for an account. Captures the next-due amount, historical payments, and the line items on the current period. Applies broadly beyond streaming (subscriptions, utilities, telecom, insurance premium schedules).",
+  "type": "object",
+  "required": ["sourceId"],
+  "additionalProperties": false,
+  "properties": {
+    "sourceId": {
+      "type": "string",
+      "description": "Provider-scoped account identifier this bill belongs to (username, member id, account number). Stable across billing cycles; used to correlate multiple Bill snapshots for the same account over time."
+    },
+    "autopayEnabled": {
+      "type": "boolean",
+      "description": "Whether the provider will automatically charge the primary PaymentMethod on the due date. Omit when the provider doesn't distinguish."
+    },
+    "nextBillDate": {
+      "type": "string",
+      "description": "Due date of the next scheduled bill. Provider-formatted string (e.g. 'YYYY-MM-DD' or 'M/D/YYYY') — parse defensively."
+    },
+    "nextBillAmount": {
+      "type": "string",
+      "description": "Amount that will be charged on `nextBillDate`. Human-formatted with currency (e.g. '$15.99')."
+    },
+    "paymentHistory": {
+      "type": "array",
+      "description": "Prior payments, most-recent first. Each entry is a completed charge — carriers include partial refunds and adjustments here at their discretion.",
+      "items": {
+        "title": "BillPayment",
+        "required": ["date", "amount"],
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Date the charge cleared. Provider-formatted."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Charge amount, human-formatted with currency."
+          },
+          "status": {
+            "type": "string",
+            "description": "Optional per-line status ('paid', 'refunded', 'declined'). Absent means paid."
+          }
+        }
+      }
+    },
+    "currentPeriodItems": {
+      "type": "array",
+      "description": "Line items composing the CURRENT (next-due) bill. Empty when the provider only exposes a total. Useful for bill breakdown UI.",
+      "items": {
+        "title": "BillItem",
+        "required": ["description", "amount"],
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Human-readable label for the line item (e.g. 'Premium plan', 'Family add-on', 'Netflix — Standard with ads')."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Line item amount, human-formatted with currency."
+          }
+        }
+      }
+    },
+    "currentPeriodGroups": {
+      "type": "array",
+      "description": "The current bill itemized by line, meter or service, with a group for account-level or shared charges. Complements currentPeriodItems for providers that group their statements.",
+      "items": {
+        "title": "BillGroup",
+        "type": "object",
+        "required": ["title", "charges"],
+        "additionalProperties": false,
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "description": "Id of the line, meter or service (e.g. a phone number). Absent for shared or account-level charges."
+          },
+          "title": {
+            "type": "string",
+            "description": "Group label (e.g. 'Jane · (555) 010-1234', 'Account charges')."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Device, model or service name."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Group subtotal, human-formatted with currency."
+          },
+          "charges": {
+            "type": "array",
+            "items": {
+              "title": "BillGroupCharge",
+              "type": "object",
+              "required": ["description", "amount"],
+              "additionalProperties": false,
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "description": "Charge label."
+                },
+                "amount": {
+                  "type": "string",
+                  "description": "Charge amount, human-formatted with currency."
+                },
+                "category": {
+                  "type": "string",
+                  "description": "Section the charge sits in (e.g. 'Plan', 'Devices', 'Taxes and fees')."
+                },
+                "detailUrl": {
+                  "type": "string",
+                  "description": "Provider page explaining the charge."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

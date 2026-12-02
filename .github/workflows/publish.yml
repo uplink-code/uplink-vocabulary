@@ -1,0 +1,55 @@
+name: publish
+
+# Publishes package.json's version to npm and tags the same version for
+# SwiftPM. Skips whichever of the two already exists.
+
+on:
+  push:
+    branches: main
+    paths: package.json
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm ci
+      - run: npm run generate -- --check
+      - run: npm test
+      - name: Check what's released
+        id: released
+        run: |
+          version=$(jq -r .version package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "@uplink-code/vocabulary@$version" version >/dev/null 2>&1; then
+            echo "npm=true" >> "$GITHUB_OUTPUT"
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$version" >/dev/null; then
+            echo "tag=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Trusted publishing: npm trades the workflow's OIDC token for a
+      # short-lived publish credential, so there's no NPM_TOKEN secret.
+      - name: Publish to npm
+        if: steps.released.outputs.npm != 'true'
+        run: npm publish
+      - name: Tag
+        if: steps.released.outputs.tag != 'true'
+        env:
+          VERSION: ${{ steps.released.outputs.version }}
+        run: |
+          git tag "$VERSION"
+          git push origin "refs/tags/$VERSION"

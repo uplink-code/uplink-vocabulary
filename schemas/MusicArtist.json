@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:MusicArtist/v1",
+  "title": "MusicArtist",
+  "description": "An artist the user follows on a music service.",
+  "type": "object",
+  "required": ["id", "uri", "name"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Provider artist id."
+    },
+    "uri": {
+      "type": "string",
+      "description": "Provider URI (e.g. 'spotify:artist:…')."
+    },
+    "name": {
+      "type": "string"
+    },
+    "imageUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "followedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Web link to the artist."
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Route/v1",
+  "title": "Route",
+  "description": "A saved route on a fitness / mapping platform (e.g. Strava, Komoot, RideWithGPS).",
+  "type": "object",
+  "required": ["name", "url", "distance", "elevation"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Display title of the route."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Canonical URL on the source platform."
+    },
+    "distance": {
+      "type": "string",
+      "description": "Human-formatted total distance (e.g. '18.4 km', '11.4 mi'). Unit belongs to the string."
+    },
+    "elevation": {
+      "type": "string",
+      "description": "Human-formatted total elevation gain (e.g. '312 m', '1024 ft')."
+    },
+    "durationSeconds": {
+      "type": "number",
+      "description": "Estimated moving time in seconds, if the source provides it."
+    },
+    "startCoords": {
+      "title": "RouteCoords",
+      "type": "object",
+      "description": "Start point in WGS84 lat/lon, if the source provides it.",
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "required": ["lat", "lng"]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the route was saved / created on the source platform."
+    }
+  }
+}

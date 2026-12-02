@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:SubscriptionMembers/v1",
+  "title": "SubscriptionMembers",
+  "description": "Seats and members on a shared subscription plan (family, duo). Empty members with maxCapacity 0 for individual plans.",
+  "type": "object",
+  "required": ["memberCount", "maxCapacity", "members"],
+  "additionalProperties": false,
+  "properties": {
+    "memberCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "maxCapacity": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Seats the plan allows."
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "title": "SubscriptionMember",
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name."
+          },
+          "username": {
+            "type": "string",
+            "description": "Provider username, when exposed."
+          }
+        }
+      }
+    }
+  }
+}

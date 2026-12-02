@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:PointsActivity/v1",
+  "title": "PointsActivity",
+  "description": "One earn, redemption, or adjustment on a rewards balance. Positive amounts add to the balance; negative amounts spend it. Links back to the booking that produced it when the provider says which.",
+  "type": "object",
+  "required": ["date", "description", "amount", "unit"],
+  "additionalProperties": false,
+  "properties": {
+    "date": {
+      "type": "string",
+      "description": "Date the activity posted, provider-formatted."
+    },
+    "description": {
+      "type": "string",
+      "description": "Provider label for the activity ('Flight SFO-AUS', 'Award redemption', 'Partner bonus')."
+    },
+    "amount": {
+      "type": "number",
+      "description": "Signed change to the balance. Negative for redemptions and expirations."
+    },
+    "unit": {
+      "type": "string",
+      "description": "'points' | 'miles' | provider-specific. Matches the LoyaltyAccount balance unit."
+    },
+    "category": {
+      "type": "string",
+      "description": "'flight' | 'hotel' | 'partner' | 'bonus' | 'redemption' | 'expiration' | 'adjustment' | provider-specific. Free-form."
+    },
+    "reservationConfirmationCode": {
+      "type": "string",
+      "description": "Confirmation code of the Reservation this activity came from, when shown."
+    },
+    "balanceAfter": {
+      "type": "number",
+      "description": "Running balance after this activity, when the provider shows it."
+    }
+  }
+}

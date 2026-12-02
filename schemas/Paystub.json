@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Paystub/v1",
+  "title": "Paystub",
+  "description": "A single pay statement. Emitted by payroll connectors after normalizing each provider's per-period pay data. Monetary amounts are human-formatted strings (e.g. '$1,240.50') because payroll data typically flows into UIs verbatim and preserving the provider's currency + precision avoids reformatting drift; consumers doing math should parse.",
+  "type": "object",
+  "required": ["id"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable identifier from the source system. Combined with an Employment context, uniquely identifies a paystub across refreshes."
+    },
+    "payDate": {
+      "type": "string",
+      "format": "date",
+      "description": "The check / direct-deposit date this statement covers. Optional because some providers occasionally emit paystubs without a settled pay date (e.g. scheduled but unfunded runs)."
+    },
+    "periodStart": {
+      "type": "string",
+      "format": "date",
+      "description": "Start of the pay period this statement covers."
+    },
+    "periodEnd": {
+      "type": "string",
+      "format": "date",
+      "description": "End of the pay period this statement covers."
+    },
+    "grossAmount": {
+      "type": "string",
+      "description": "Gross earnings for the period, human-formatted with currency (e.g. '$4,230.00')."
+    },
+    "netAmount": {
+      "type": "string",
+      "description": "Take-home pay for the period after deductions + taxes."
+    },
+    "ytdGrossAmount": {
+      "type": "string",
+      "description": "Year-to-date gross earnings as of this statement."
+    },
+    "ytdNetAmount": {
+      "type": "string",
+      "description": "Year-to-date take-home pay as of this statement."
+    },
+    "hours": {
+      "type": "string",
+      "description": "Hours worked in this period, if the source tracks them (typically hourly employees). Free-form string to preserve provider precision (e.g. '80.00', '72.5')."
+    },
+    "paymentMethod": {
+      "title": "DisbursementMethod",
+      "type": "string",
+      "enum": ["check", "deposit"],
+      "description": "How the employer disbursed the pay: paper check or direct deposit."
+    },
+    "earnings": {
+      "type": "array",
+      "description": "Per-line earnings breakdown (regular, overtime, bonus, PTO, etc.). Order matches how the provider surfaces them on the statement.",
+      "items": {
+        "title": "EarningLine",
+        "type": "object",
+        "required": ["label", "amount"],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Provider-supplied earning label (e.g. 'Regular', 'Overtime', 'Sick', 'Holiday')."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Amount for this line, human-formatted with currency."
+          },
+          "ytdAmount": {
+            "type": "string",
+            "description": "Year-to-date total for this earning category."
+          },
+          "hours": {
+            "type": "string",
+            "description": "Hours associated with this line (applicable to hourly earnings)."
+          },
+          "rate": {
+            "type": "string",
+            "description": "Pay rate for this line (e.g. '$24.50/hr')."
+          }
+        }
+      }
+    },
+    "deductions": {
+      "type": "array",
+      "description": "Per-line deductions (taxes, benefits, retirement, garnishments). `category` groups them so consumers can present tax withholdings separately from benefit elections.",
+      "items": {
+        "title": "DeductionLine",
+        "type": "object",
+        "required": ["label", "amount"],
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "title": "DeductionCategory",
+            "type": "string",
+            "enum": ["taxes", "benefits", "retirement", "other"],
+            "description": "Deduction group. Taxes = federal/state/FICA. Benefits = health, dental, vision. Retirement = 401(k), Roth, HSA. Other = garnishments, uniform, misc."
+          },
+          "label": {
+            "type": "string",
+            "description": "Provider-supplied deduction label (e.g. 'Federal Income Tax', 'Medical - Blue Cross', '401(k) Pre-Tax')."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Deduction amount for this period, human-formatted with currency."
+          },
+          "ytdAmount": {
+            "type": "string",
+            "description": "Year-to-date deduction total for this line."
+          }
+        }
+      }
+    },
+    "file": {
+      "$ref": "uplink:FileReference/v1",
+      "description": "The statement as the provider renders it, typically a PDF."
+    }
+  }
+}

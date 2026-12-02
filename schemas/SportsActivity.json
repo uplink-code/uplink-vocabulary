@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:SportsActivity/v1",
+  "title": "SportsActivity",
+  "description": "A single completed sports activity — run, ride, workout, etc.",
+  "type": "object",
+  "required": ["id", "type", "startedAt", "durationSeconds"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable identifier from the source platform."
+    },
+    "type": {
+      "title": "SportsActivityKind",
+      "type": "string",
+      "enum": ["run", "ride", "walk", "swim", "hike", "workout", "other"],
+      "description": "Activity kind. Free-form 'other' for anything outside the canonical list."
+    },
+    "name": {
+      "type": "string",
+      "description": "User-supplied title (e.g. 'Morning Run')."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Activity start timestamp (ISO 8601)."
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Elapsed time in seconds."
+    },
+    "distanceMeters": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total distance in meters. Omit for non-distance activities (yoga, strength)."
+    },
+    "elevationGainMeters": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total elevation gain in meters."
+    },
+    "averageHeartRate": {
+      "type": "number",
+      "description": "Average heart rate in BPM, if the source captures it."
+    },
+    "calories": {
+      "type": "number",
+      "minimum": 0
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Canonical URL of the activity on the source platform."
+    }
+  }
+}

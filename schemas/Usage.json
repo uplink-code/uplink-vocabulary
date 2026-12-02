@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Usage/v1",
+  "title": "Usage",
+  "description": "Metered use of something in one period against its allowance: data on a phone line, electricity on a meter, storage on a plan. Quantities are numeric in `unit`.",
+  "type": "object",
+  "required": ["subjectId", "metric", "used", "unit"],
+  "additionalProperties": false,
+  "properties": {
+    "subjectId": {
+      "type": "string",
+      "description": "Provider id of the metered thing (phone number, meter id, account number); matches the Subscription.id or Bill.sourceId it belongs to when there is one."
+    },
+    "subjectLabel": {
+      "type": "string",
+      "description": "Human label for the metered thing (e.g. 'iPhone 15 · (555) 010-1234')."
+    },
+    "metric": {
+      "type": "string",
+      "description": "What is measured, free-form (e.g. 'data', 'voice', 'text', 'electricity', 'gas', 'water', 'storage')."
+    },
+    "description": {
+      "type": "string",
+      "description": "The provider's label for the meter."
+    },
+    "used": {
+      "type": "number",
+      "description": "Amount used in the period, in `unit`."
+    },
+    "limit": {
+      "type": "number",
+      "description": "Allowance for the period, in `unit`. Absent when there is no cap."
+    },
+    "isUnlimited": {
+      "type": "boolean",
+      "description": "True when the plan sets no cap for this metric."
+    },
+    "unit": {
+      "type": "string",
+      "description": "Unit of `used` and `limit`, free-form (e.g. 'GB', 'MB', 'minutes', 'messages', 'kWh')."
+    },
+    "periodStart": {
+      "type": "string",
+      "format": "date",
+      "description": "First day of the period, YYYY-MM-DD."
+    },
+    "periodEnd": {
+      "type": "string",
+      "format": "date",
+      "description": "Last day of the period, YYYY-MM-DD."
+    },
+    "isCurrentPeriod": {
+      "type": "boolean",
+      "description": "True while the period is still open and use is still accruing."
+    }
+  }
+}

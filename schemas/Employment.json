@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Employment/v1",
+  "title": "Employment",
+  "description": "A snapshot of one employment relationship — employer identity, role, income, and status. Emitted by payroll connectors (Gusto, ADP, Workday, Paychex, etc.). Vertical-agnostic within payroll: works for W-2 employees, contractors, part-time, seasonal, and intern arrangements via `employeeType`.",
+  "type": "object",
+  "required": ["employer"],
+  "additionalProperties": false,
+  "properties": {
+    "employer": {
+      "title": "Employer",
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Legal or trade name of the employer as it appears on paystubs."
+        },
+        "address": {
+          "$ref": "uplink:PostalAddress/v1"
+        }
+      }
+    },
+    "jobTitle": {
+      "type": "string",
+      "description": "Current job title (e.g. 'Senior Software Engineer')."
+    },
+    "employeeType": {
+      "title": "EmployeeType",
+      "type": "string",
+      "enum": [
+        "fulltime",
+        "parttime",
+        "contract",
+        "temporary",
+        "student",
+        "seasonal",
+        "intern"
+      ],
+      "description": "Employment classification. Free-form on the wire — payroll providers name these differently — but constrained to a canonical set consumers can switch on."
+    },
+    "employeeStatus": {
+      "type": "string",
+      "description": "Human-readable current status (e.g. 'active', 'terminated', 'on leave'). Free-form because providers use inconsistent labels."
+    },
+    "income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Current compensation amount, denominated per `incomeType` unit. E.g. `85000` with `incomeType: 'yearly'` means $85,000/year; `24.50` with `incomeType: 'hourly'` means $24.50/hour."
+    },
+    "incomeType": {
+      "title": "IncomeType",
+      "type": "string",
+      "enum": ["hourly", "daily", "weekly", "monthly", "yearly"],
+      "description": "Unit for `income`. Consumers combine income + incomeType to compute normalized annual comparisons."
+    },
+    "payCycle": {
+      "type": "string",
+      "description": "How often the employer runs payroll (e.g. 'weekly', 'biweekly', 'semimonthly', 'monthly'). Provider-specific; consumers switch on the common values."
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Employment start / hire date on the current role."
+    },
+    "dateOfBirth": {
+      "type": "string",
+      "format": "date",
+      "description": "Employee's date of birth, when the source exposes it."
+    },
+    "accounts": {
+      "type": "array",
+      "description": "Direct-deposit destinations for wages. Order is not significant. Absent for check-only employees.",
+      "items": {
+        "title": "PayAccount",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "User- or provider-assigned nickname for the account (e.g. 'Checking', 'Primary')."
+          },
+          "accountType": {
+            "type": "string",
+            "description": "Bank account type where wages are deposited (e.g. 'checking', 'savings')."
+          },
+          "routingNumber": {
+            "type": "string",
+            "description": "ACH routing number identifying the receiving institution. Nine digits in the US."
+          },
+          "accountNumberMasked": {
+            "type": "string",
+            "description": "Partially masked account number, typically the last four digits (e.g. '••••1234'). Full account numbers are never included."
+          },
+          "distributionAmount": {
+            "type": "string",
+            "description": "Human-formatted deposit amount per paycheck when the employee splits pay across multiple accounts. Undefined means 'the remainder' — this account receives whatever is left after other fixed splits."
+          }
+        }
+      }
+    }
+  }
+}

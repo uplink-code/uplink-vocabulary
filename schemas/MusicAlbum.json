@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:MusicAlbum/v1",
+  "title": "MusicAlbum",
+  "description": "An album saved to the user's library on a music service.",
+  "type": "object",
+  "required": ["id", "uri", "name", "artistName"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Provider album id."
+    },
+    "uri": {
+      "type": "string",
+      "description": "Provider URI (e.g. 'spotify:album:…')."
+    },
+    "name": {
+      "type": "string"
+    },
+    "artistId": {
+      "type": "string",
+      "description": "Provider id of the primary artist."
+    },
+    "artistName": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer",
+      "description": "Release year."
+    },
+    "imageUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "savedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Web link to the album."
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Transaction/v1",
+  "title": "Transaction",
+  "description": "A movement of money on a FinancialAccount. Modelled on Plaid's Transaction so it generalizes across institutions. Positive amounts are money leaving the account (purchases, withdrawals, fees); negative amounts are money coming in (deposits, refunds, card payments).",
+  "type": "object",
+  "required": [
+    "id",
+    "accountId",
+    "amount",
+    "isoCurrencyCode",
+    "date",
+    "pending",
+    "description"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Provider-stable transaction identifier."
+    },
+    "accountId": {
+      "type": "string",
+      "description": "The FinancialAccount.id this transaction belongs to."
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount in the transaction's currency. Positive: money out of the account. Negative: money in."
+    },
+    "isoCurrencyCode": {
+      "type": "string",
+      "description": "ISO 4217 currency code (e.g. 'USD')."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Posted date, or for a pending transaction the date it occurred. YYYY-MM-DD."
+    },
+    "authorizedDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the institution authorized it, usually when the purchase happened. Prefer it for display when present. YYYY-MM-DD."
+    },
+    "pending": {
+      "type": "boolean",
+      "description": "True while the transaction has not settled; its amount and description may still change."
+    },
+    "pendingTransactionId": {
+      "type": "string",
+      "description": "On a posted transaction, the id of the pending transaction it replaced, when the institution links them."
+    },
+    "description": {
+      "type": "string",
+      "description": "The institution's description of the transaction, as shown on the statement."
+    },
+    "merchantName": {
+      "type": "string",
+      "description": "Clean merchant name when the institution provides one (e.g. 'Starbucks')."
+    },
+    "category": {
+      "title": "TransactionCategory",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": {
+          "type": "string",
+          "description": "Broad category as the institution labels it (e.g. 'Food & Drink')."
+        },
+        "detailed": {
+          "type": "string",
+          "description": "Finer category when given (e.g. 'Restaurants')."
+        }
+      }
+    },
+    "transactionCode": {
+      "type": "string",
+      "description": "The institution's kind of transaction, free-form (e.g. 'ach debit', 'atm', 'check', 'fee', 'transfer', 'interest')."
+    },
+    "paymentChannel": {
+      "title": "TransactionPaymentChannel",
+      "type": "string",
+      "enum": ["online", "in store", "other"],
+      "description": "How the transaction was made, when known."
+    },
+    "checkNumber": {
+      "type": "string",
+      "description": "Check number for a check transaction."
+    },
+    "runningBalance": {
+      "type": "number",
+      "description": "Account balance after this transaction, when the institution shows it."
+    },
+    "location": {
+      "title": "TransactionLocation",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "Street address."
+        },
+        "city": {
+          "type": "string",
+          "description": "City."
+        },
+        "region": {
+          "type": "string",
+          "description": "State or region."
+        },
+        "postalCode": {
+          "type": "string",
+          "description": "Postal code."
+        },
+        "country": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code."
+        }
+      }
+    },
+    "merchantCategoryCode": {
+      "type": "string",
+      "description": "Four-digit ISO 18245 merchant category code for a card transaction, when given."
+    },
+    "cardMask": {
+      "type": "string",
+      "description": "Last digits of the card used, when the account has several cards (e.g. an authorized user's)."
+    }
+  }
+}

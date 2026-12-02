@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:ConnectedApp/v1",
+  "title": "ConnectedApp",
+  "description": "A third-party app or website the user authorized to sign in with, or read data from, their account at this provider (Sign in with Apple, Google third-party access). One record per authorization.",
+  "type": "object",
+  "required": ["name"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Provider id of the authorization or app, when exposed."
+    },
+    "name": {
+      "type": "string",
+      "description": "App or website name as the provider lists it."
+    },
+    "developer": {
+      "type": "string",
+      "description": "Company or developer that owns the app."
+    },
+    "authorizedDate": {
+      "type": "string",
+      "description": "When the user first authorized the app. ISO 8601 when parseable, otherwise provider-formatted."
+    },
+    "status": {
+      "type": "string",
+      "description": "Authorization state, free-form (e.g. 'active', 'expired', 'revoked'). Absent when the provider doesn't say."
+    },
+    "access": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the app can use, as the provider words it (e.g. 'Name', 'Email'). Absent when not exposed."
+    },
+    "sharedEmail": {
+      "type": "string",
+      "description": "Email address shared with the app, such as a private relay address, when exposed."
+    }
+  }
+}

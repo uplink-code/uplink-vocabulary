@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Reservation/v1",
+  "title": "Reservation",
+  "description": "One travel booking — a flight itinerary, hotel stay, car rental, or rail ticket — under a single confirmation code. `kind` says which of `segments` or `stay` carries the detail, so one trips renderer covers every travel connector.",
+  "type": "object",
+  "required": ["confirmationCode", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "confirmationCode": {
+      "type": "string",
+      "description": "Provider confirmation or record locator ('K7X2QW', '3298117742'). Kept as a string."
+    },
+    "kind": {
+      "title": "ReservationKind",
+      "type": "string",
+      "enum": ["flight", "hotel", "car", "rail"],
+      "description": "What was booked. Flights carry `segments`; hotels carry `stay`."
+    },
+    "status": {
+      "type": "string",
+      "description": "Booking status as the provider words it ('confirmed', 'checked in', 'cancelled', 'completed'). Free-form."
+    },
+    "provider": {
+      "type": "string",
+      "description": "Airline, hotel brand, or rental company ('Southwest', 'Hilton', 'Hertz')."
+    },
+    "startDate": {
+      "type": "string",
+      "description": "First travel date — departure or check-in — provider-formatted."
+    },
+    "endDate": {
+      "type": "string",
+      "description": "Last travel date — final arrival or check-out — provider-formatted."
+    },
+    "travelers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Names on the booking as the provider shows them."
+    },
+    "total": {
+      "type": "string",
+      "description": "Amount paid or due, human-formatted with currency. Omit for award bookings with no cash total."
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code for `total` ('USD')."
+    },
+    "pointsUsed": {
+      "type": "number",
+      "description": "Points or miles redeemed for this booking, when it was an award."
+    },
+    "segments": {
+      "type": "array",
+      "description": "Flight legs in travel order. Present when `kind` is 'flight'.",
+      "items": {
+        "title": "FlightSegment",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["origin", "destination"],
+        "properties": {
+          "carrier": {
+            "type": "string",
+            "description": "Operating carrier code or name ('WN', 'Delta')."
+          },
+          "flightNumber": { "type": "string" },
+          "origin": {
+            "type": "string",
+            "description": "Departure airport code ('SFO')."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival airport code ('AUS')."
+          },
+          "departsAt": {
+            "type": "string",
+            "description": "Scheduled departure, provider-formatted (usually ISO-8601 with offset)."
+          },
+          "arrivesAt": {
+            "type": "string",
+            "description": "Scheduled arrival, provider-formatted."
+          },
+          "cabin": {
+            "type": "string",
+            "description": "Fare or cabin name as the provider words it ('Wanna Get Away', 'Comfort+')."
+          },
+          "seat": { "type": "string" },
+          "status": {
+            "type": "string",
+            "description": "Per-leg status ('on time', 'delayed', 'cancelled'). Free-form."
+          }
+        }
+      }
+    },
+    "stay": {
+      "title": "HotelStay",
+      "type": "object",
+      "description": "Lodging details. Present when `kind` is 'hotel'.",
+      "additionalProperties": false,
+      "required": ["property"],
+      "properties": {
+        "property": {
+          "type": "string",
+          "description": "Hotel name ('Hilton Austin')."
+        },
+        "address": { "type": "string" },
+        "checkIn": {
+          "type": "string",
+          "description": "Check-in date or date-time, provider-formatted."
+        },
+        "checkOut": {
+          "type": "string",
+          "description": "Check-out date or date-time, provider-formatted."
+        },
+        "roomType": { "type": "string" },
+        "nights": { "type": "number" },
+        "guests": { "type": "number" },
+        "rate": {
+          "type": "string",
+          "description": "Nightly rate, human-formatted with currency."
+        }
+      }
+    },
+    "url": {
+      "type": "string",
+      "description": "Manage-booking page on the provider."
+    }
+  }
+}

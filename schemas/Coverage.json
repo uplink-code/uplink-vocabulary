@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Coverage/v1",
+  "title": "Coverage",
+  "description": "A single coverage line item on an insurance policy. Vertical-agnostic: works for auto (BIPD, comprehensive, collision), homeowners (dwelling, personal property, personal liability), renters, umbrella, life, watercraft, etc. Coverages either apply to the whole policy (roadside, umbrella liability, medical payments to others) or to a specific insured subject — a vehicle, dwelling, insured person, watercraft. `subjectId` carries the join key when the coverage is subject-scoped; nil means policy-level.",
+  "type": "object",
+  "required": ["name", "label"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Carrier-issued short code for the coverage (e.g. 'BIPD', 'UMUIM', 'COMP', 'DWELLING', 'PERS_PROP'). Stable enough to be used as a lookup key in a per-carrier map."
+    },
+    "label": {
+      "type": "string",
+      "description": "Human-readable name of the coverage (e.g. 'Bodily Injury & Property Damage Liability', 'Comprehensive', 'Dwelling')."
+    },
+    "category": {
+      "type": "string",
+      "description": "Optional grouping label (e.g. 'People', 'Property', 'Liability', 'Rewards'). Free-form — carriers group coverages differently."
+    },
+    "premium": {
+      "type": "string",
+      "description": "Human-formatted premium contribution for this coverage line (e.g. '$197.00'). Includes currency. Omit when the carrier doesn't break out per-coverage premiums."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional longer explanation of what the coverage does or its limits (e.g. '$50,000 per person / $100,000 per accident')."
+    },
+    "subjectId": {
+      "type": "string",
+      "description": "Identifier of the insured subject this coverage applies to — matches `Vehicle.id`, `Dwelling.id`, `Insured.id`, etc. depending on `subjectType`. Nil / omitted means the coverage is policy-level (applies to the whole policy, not a specific subject)."
+    },
+    "subjectType": {
+      "type": "string",
+      "description": "Discriminator for what kind of subject `subjectId` points at (e.g. 'vehicle', 'dwelling', 'person', 'watercraft', 'pet'). Free-form so new lines of business don't require a schema bump. When absent and `subjectId` is set, consumers infer from context."
+    }
+  }
+}

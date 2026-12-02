@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:AggregateStat/v1",
+  "title": "AggregateStat",
+  "description": "A single scalar metric with an optional delta vs. a comparable prior period. Generic — used for weekly-totals, month-to-date, YTD, quarter-over-quarter, etc. across fitness, banking, payroll, and any other quantitative domain.",
+  "type": "object",
+  "required": ["label", "value"],
+  "additionalProperties": false,
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Human-readable name of the metric (e.g. 'Total distance this week', 'Net pay YTD', 'Watched hours')."
+    },
+    "value": {
+      "type": ["number", "string"],
+      "description": "The measurement. Numeric if the metric is quantitative; string if it's already pre-formatted with unit (e.g. '$1,240.50', '32.4 mi'). Consumers can pick display style based on type."
+    },
+    "unit": {
+      "type": "string",
+      "description": "Unit for the value when value is a number. Blank if value is already formatted."
+    },
+    "periodLabel": {
+      "type": "string",
+      "description": "Human-friendly time-window (e.g. 'This week', 'Last 30 days', '2026 YTD')."
+    },
+    "delta": {
+      "title": "AggregateStatDelta",
+      "type": "object",
+      "description": "Change vs. the comparable prior period. Optional.",
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "direction": {
+          "title": "AggregateStatDirection",
+          "type": "string",
+          "enum": ["up", "down", "flat"]
+        },
+        "periodLabel": {
+          "type": "string",
+          "description": "Prior period being compared against (e.g. 'vs. last week')."
+        }
+      },
+      "required": ["value", "direction"]
+    },
+    "breakdown": {
+      "type": "array",
+      "description": "Optional detail rows for consumers that render the stat with a drill-down (e.g. mileage per activity type).",
+      "items": {
+        "title": "AggregateStatBreakdown",
+        "type": "object",
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": ["number", "string"] },
+          "unit": { "type": "string" }
+        }
+      }
+    }
+  }
+}

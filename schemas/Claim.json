@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Claim/v1",
+  "title": "Claim",
+  "description": "An insurance claim — open or closed, first-party or third-party. Applies across auto, property, and specialty lines.",
+  "type": "object",
+  "required": ["id", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Carrier claim number. Stable identifier. Includes the century + year prefix when the carrier presents them as a combined display id."
+    },
+    "status": {
+      "type": "string",
+      "description": "Human-readable claim status (e.g. 'Open', 'Closed', 'In review', 'Payment issued')."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "True when the carrier still considers the claim active."
+    },
+    "incidentDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the incident that triggered the claim occurred."
+    },
+    "factsOfLoss": {
+      "type": "string",
+      "description": "Short human-readable description of what happened (e.g. 'Collision with another vehicle', 'Windshield damage')."
+    },
+    "policyId": {
+      "type": "string",
+      "description": "Policy this claim is filed against."
+    },
+    "vehicleVin": {
+      "type": "string",
+      "description": "VIN of the involved vehicle, when applicable."
+    },
+    "vehicleDisplayName": {
+      "type": "string",
+      "description": "Human-friendly vehicle label (e.g. '2021 Chevrolet Silverado')."
+    },
+    "driverName": {
+      "type": "string",
+      "description": "Name of the driver involved, when known."
+    },
+    "hasPayout": {
+      "type": "boolean",
+      "description": "True when a payout has been issued on this claim."
+    },
+    "totalPayoutAmount": {
+      "type": "string",
+      "description": "Human-formatted total payout to date, when hasPayout is true."
+    },
+    "repairStatus": {
+      "type": "string",
+      "description": "Repair status label when applicable (e.g. 'Estimating', 'In progress', 'Complete')."
+    },
+    "billedAmount": {
+      "type": "number",
+      "description": "Health: total billed by the provider, in plan currency."
+    },
+    "memberResponsibility": {
+      "type": "number",
+      "description": "Health: amount the member owes, in plan currency."
+    },
+    "networkIndicator": {
+      "type": "string",
+      "description": "Health: whether the provider was in network (carrier code, e.g. 'IN', 'OUT')."
+    },
+    "renderingProviderName": {
+      "type": "string",
+      "description": "Health: provider or facility that delivered the service."
+    },
+    "renderingProviderSpecialtyCodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Health: specialty codes for the rendering provider."
+    },
+    "serviceCategoryDescriptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Health: service categories on the claim (e.g. 'Office Visit')."
+    },
+    "eobCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Health: number of explanation-of-benefits documents."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:DeductibleStatus/v1",
+  "title": "DeductibleStatus",
+  "description": "One member's deductible and out-of-pocket accumulators for a benefit period, individual and family.",
+  "type": "object",
+  "required": [
+    "memberId",
+    "memberName",
+    "networkCategory",
+    "individual",
+    "family"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "memberId": {
+      "type": "string",
+      "description": "Matches HealthMember.memberIdentifier."
+    },
+    "memberName": {
+      "type": "string"
+    },
+    "networkCategory": {
+      "type": "string",
+      "description": "Network tier the accumulators apply to (e.g. 'In-Network', 'Out-of-Network')."
+    },
+    "periodBeginDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "periodEndDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "individual": {
+      "$ref": "#/$defs/bucket"
+    },
+    "family": {
+      "$ref": "#/$defs/bucket"
+    }
+  },
+  "$defs": {
+    "bucket": {
+      "title": "DeductibleBucket",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Deductible and out-of-pocket maximum for one scope (individual or family).",
+      "properties": {
+        "deductible": {
+          "$ref": "#/$defs/line"
+        },
+        "outOfPocketMax": {
+          "$ref": "#/$defs/line"
+        }
+      }
+    },
+    "line": {
+      "title": "DeductibleLine",
+      "type": "object",
+      "required": ["met", "target", "remaining", "isMet"],
+      "additionalProperties": false,
+      "description": "One accumulator: amount met toward a target, in plan currency.",
+      "properties": {
+        "met": {
+          "type": "number"
+        },
+        "target": {
+          "type": "number"
+        },
+        "remaining": {
+          "type": "number"
+        },
+        "isMet": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

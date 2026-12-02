@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uplink:Voucher/v1",
+  "title": "Voucher",
+  "description": "A stored credit or entitlement the customer holds with a provider — airline eCredit or travel fund, hotel free-night certificate, companion certificate, upgrade certificate, gift card. Captures what it is worth, who can use it, and when it expires.",
+  "type": "object",
+  "required": ["id", "kind", "description"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Certificate, voucher, or ticket number as the provider shows it. Kept as a string."
+    },
+    "kind": {
+      "type": "string",
+      "description": "'credit' (cash-value travel credit or eCredit) | 'free-night' | 'companion' | 'upgrade' | 'gift-card' | 'coupon' | provider-specific. Free-form."
+    },
+    "description": {
+      "type": "string",
+      "description": "Provider label ('eCredit', 'Travel Fund', 'Free Night Reward', 'Companion Certificate')."
+    },
+    "status": {
+      "type": "string",
+      "description": "'available' | 'partially used' | 'used' | 'expired' | 'pending' | provider-specific. Free-form."
+    },
+    "value": {
+      "type": "string",
+      "description": "Remaining value, human-formatted ('$153.40', '1 free night', '1 upgrade'). Omit when the provider shows none."
+    },
+    "originalValue": {
+      "type": "string",
+      "description": "Value when issued, human-formatted, when it differs from `value`."
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code when `value` is money ('USD')."
+    },
+    "issuedOn": {
+      "type": "string",
+      "description": "Date issued, provider-formatted."
+    },
+    "expiresOn": {
+      "type": "string",
+      "description": "Last date it can be used, provider-formatted. The field consumers watch."
+    },
+    "holder": {
+      "type": "string",
+      "description": "Name the voucher is issued to, when it is name-locked."
+    },
+    "reservationConfirmationCode": {
+      "type": "string",
+      "description": "Confirmation code of the Reservation it came from (a cancelled or changed booking), when shown."
+    },
+    "restrictions": {
+      "type": "string",
+      "description": "Usage rules as the provider words them ('Valid on Delta-marketed flights only')."
+    },
+    "url": {
+      "type": "string",
+      "description": "Page on the provider where the voucher can be viewed or applied."
+    }
+  }
+}
