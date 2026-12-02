@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/PaymentMethod.json by vocabulary/codegen — do not edit.
+// Generated from schemas/PaymentMethod.json by codegen — do not edit.
 
 /// Kind of payment instrument. 'card' covers credit/debit; 'bank' is direct ACH or SEPA; 'wallet' covers third-party (PayPal, Google Play, Apple Pay, mobile carrier).
 public struct PaymentMethodKind: RawRepresentable, Codable, Hashable, Sendable {

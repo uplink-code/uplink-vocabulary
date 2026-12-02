@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/MusicArtist.json by vocabulary/codegen — do not edit.
+// Generated from schemas/MusicArtist.json by codegen — do not edit.
 
 /// An artist the user follows on a music service.
 public struct MusicArtist: VocabularyEntity {

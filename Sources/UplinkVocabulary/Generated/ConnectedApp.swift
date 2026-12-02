@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/ConnectedApp.json by vocabulary/codegen — do not edit.
+// Generated from schemas/ConnectedApp.json by codegen — do not edit.
 
 /// A third-party app or website the user authorized to sign in with, or read data from, their account at this provider (Sign in with Apple, Google third-party access). One record per authorization.
 public struct ConnectedApp: VocabularyEntity {

@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/PostalAddress.json by vocabulary/codegen — do not edit.
+// Generated from schemas/PostalAddress.json by codegen — do not edit.
 
 /// A postal address. Free-form strings so non-US formats fit.
 public struct PostalAddress: VocabularyEntity {

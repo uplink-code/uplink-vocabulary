@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Transaction.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Transaction.json by codegen — do not edit.
 
 public struct TransactionCategory: Codable, Hashable, Sendable {
     /// Broad category as the institution labels it (e.g. 'Food & Drink').

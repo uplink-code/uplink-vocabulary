@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/HealthMember.json by vocabulary/codegen — do not edit.
+// Generated from schemas/HealthMember.json by codegen — do not edit.
 
 /// A person covered by a health plan: the subscriber or a dependent.
 public struct HealthMember: VocabularyEntity {

@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Discount.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Discount.json by codegen — do not edit.
 
 /// A discount on an account: one it receives now or one it qualifies for, such as autopay, paperless billing, loyalty or bundle savings.
 public struct Discount: VocabularyEntity {

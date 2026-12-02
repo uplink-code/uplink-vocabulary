@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Route.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Route.json by codegen — do not edit.
 
 /// Start point in WGS84 lat/lon, if the source provides it.
 public struct RouteCoords: Codable, Hashable, Sendable {

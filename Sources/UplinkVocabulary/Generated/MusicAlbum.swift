@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/MusicAlbum.json by vocabulary/codegen — do not edit.
+// Generated from schemas/MusicAlbum.json by codegen — do not edit.
 
 /// An album saved to the user's library on a music service.
 public struct MusicAlbum: VocabularyEntity {

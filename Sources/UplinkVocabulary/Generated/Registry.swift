@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas by vocabulary/codegen — do not edit.
+// Generated from schemas by codegen — do not edit.
 
 /// Every top-level vocabulary type.
 public let vocabularyEntities: [any VocabularyEntity.Type] = [

@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/AccountIdentity.json by vocabulary/codegen — do not edit.
+// Generated from schemas/AccountIdentity.json by codegen — do not edit.
 
 /// The profile of the signed-in account at a provider: who the account belongs to, as the provider shows it. Any field may be absent.
 public struct AccountIdentity: VocabularyEntity {

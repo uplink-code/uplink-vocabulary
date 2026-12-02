@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Subscription.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Subscription.json by codegen — do not edit.
 
 public struct SubscriptionPlan: Codable, Hashable, Sendable {
     /// Provider-stable plan id. Matches `Subscription.typeId` semantics.

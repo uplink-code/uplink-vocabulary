@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Paystub.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Paystub.json by codegen — do not edit.
 
 /// How the employer disbursed the pay: paper check or direct deposit.
 public struct DisbursementMethod: RawRepresentable, Codable, Hashable, Sendable {

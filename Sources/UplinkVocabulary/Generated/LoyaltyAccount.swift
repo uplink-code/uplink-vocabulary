@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/LoyaltyAccount.json by vocabulary/codegen — do not edit.
+// Generated from schemas/LoyaltyAccount.json by codegen — do not edit.
 
 public struct PointsAmount: Codable, Hashable, Sendable {
     /// Numeric so consumers can sum and compare across programs.

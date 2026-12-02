@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/StreamingActivity.json by vocabulary/codegen — do not edit.
+// Generated from schemas/StreamingActivity.json by codegen — do not edit.
 
 public struct StreamingWatch: Codable, Hashable, Sendable {
     /// Primary title of the content (series title for episodes, movie title for movies).

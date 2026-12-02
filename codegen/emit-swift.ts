@@ -68,7 +68,7 @@ export function emitSwift(model: SchemaModel): string {
   )
   return (
     [
-      `// Generated from vocabulary/schemas/${model.file} by vocabulary/codegen — do not edit.`,
+      `// Generated from schemas/${model.file} by codegen — do not edit.`,
       ...blocks,
     ].join('\n\n') + '\n'
   )
@@ -76,7 +76,7 @@ export function emitSwift(model: SchemaModel): string {
 
 export function emitSwiftRegistry(models: SchemaModel[]): string {
   return [
-    '// Generated from vocabulary/schemas by vocabulary/codegen — do not edit.',
+    '// Generated from schemas by codegen — do not edit.',
     '',
     '/// Every top-level vocabulary type.',
     'public let vocabularyEntities: [any VocabularyEntity.Type] = [',

@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/FinancialAccount.json by vocabulary/codegen — do not edit.
+// Generated from schemas/FinancialAccount.json by codegen — do not edit.
 
 /// Broad account category: depository (checking, savings), credit (cards), loan (mortgage, auto, student), investment (brokerage, retirement), or other.
 public struct FinancialAccountType: RawRepresentable, Codable, Hashable, Sendable {

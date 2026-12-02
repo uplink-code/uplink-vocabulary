@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Reservation.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Reservation.json by codegen — do not edit.
 
 /// What was booked. Flights carry `segments`; hotels carry `stay`.
 public struct ReservationKind: RawRepresentable, Codable, Hashable, Sendable {

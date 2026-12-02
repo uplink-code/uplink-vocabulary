@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Voucher.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Voucher.json by codegen — do not edit.
 
 /// A stored credit or entitlement the customer holds with a provider — airline eCredit or travel fund, hotel free-night certificate, companion certificate, upgrade certificate, gift card. Captures what it is worth, who can use it, and when it expires.
 public struct Voucher: VocabularyEntity {

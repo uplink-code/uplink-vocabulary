@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Claim.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Claim.json by codegen — do not edit.
 
 /// An insurance claim — open or closed, first-party or third-party. Applies across auto, property, and specialty lines.
 public struct Claim: VocabularyEntity {

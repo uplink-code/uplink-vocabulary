@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Order.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Order.json by codegen — do not edit.
 
 public struct OrderCharge: Codable, Hashable, Sendable {
     /// Provider label for the charge ('Item(s) Subtotal', 'Estimated tax', 'Driver tip').

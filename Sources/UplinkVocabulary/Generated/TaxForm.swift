@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/TaxForm.json by vocabulary/codegen — do not edit.
+// Generated from schemas/TaxForm.json by codegen — do not edit.
 
 /// IRS form type. Grows as connectors add more (1099-NEC, W-2c, ...).
 public struct TaxFormKind: RawRepresentable, Codable, Hashable, Sendable {

@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/SubscriptionMembers.json by vocabulary/codegen — do not edit.
+// Generated from schemas/SubscriptionMembers.json by codegen — do not edit.
 
 public struct SubscriptionMember: Codable, Hashable, Sendable {
     /// Display name.

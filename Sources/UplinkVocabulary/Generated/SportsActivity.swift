@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/SportsActivity.json by vocabulary/codegen — do not edit.
+// Generated from schemas/SportsActivity.json by codegen — do not edit.
 
 /// Activity kind. Free-form 'other' for anything outside the canonical list.
 public struct SportsActivityKind: RawRepresentable, Codable, Hashable, Sendable {

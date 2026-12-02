@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/FileReference.json by vocabulary/codegen — do not edit.
+// Generated from schemas/FileReference.json by codegen — do not edit.
 
 /// A file the connector downloaded during the run, kept in the session's history rather than copied into the output. The bytes travelled through the relay as a `page.request` response; `flowId` names that flow, and the invocation's session id locates it.
 public struct FileReference: VocabularyEntity {

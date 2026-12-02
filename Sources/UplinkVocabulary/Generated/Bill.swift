@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Bill.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Bill.json by codegen — do not edit.
 
 public struct BillPayment: Codable, Hashable, Sendable {
     /// Date the charge cleared. Provider-formatted.

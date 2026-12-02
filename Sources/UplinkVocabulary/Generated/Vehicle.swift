@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Vehicle.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Vehicle.json by codegen — do not edit.
 
 /// A vehicle listed on an insurance policy or account. Covers cars, trucks, SUVs, motorcycles, boats, RVs.
 public struct Vehicle: VocabularyEntity {

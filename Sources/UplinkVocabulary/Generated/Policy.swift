@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Policy.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Policy.json by codegen — do not edit.
 
 public struct Driver: Codable, Hashable, Sendable {
     /// Carrier-issued driver id.

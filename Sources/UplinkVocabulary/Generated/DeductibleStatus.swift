@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/DeductibleStatus.json by vocabulary/codegen — do not edit.
+// Generated from schemas/DeductibleStatus.json by codegen — do not edit.
 
 /// One accumulator: amount met toward a target, in plan currency.
 public struct DeductibleLine: Codable, Hashable, Sendable {

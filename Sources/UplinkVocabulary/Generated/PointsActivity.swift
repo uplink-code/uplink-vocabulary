@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/PointsActivity.json by vocabulary/codegen — do not edit.
+// Generated from schemas/PointsActivity.json by codegen — do not edit.
 
 /// One earn, redemption, or adjustment on a rewards balance. Positive amounts add to the balance; negative amounts spend it. Links back to the booking that produced it when the provider says which.
 public struct PointsActivity: VocabularyEntity {

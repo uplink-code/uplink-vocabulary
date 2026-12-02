@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Employment.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Employment.json by codegen — do not edit.
 
 public struct Employer: Codable, Hashable, Sendable {
     /// Legal or trade name of the employer as it appears on paystubs.

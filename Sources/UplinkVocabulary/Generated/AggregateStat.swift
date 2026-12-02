@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/AggregateStat.json by vocabulary/codegen — do not edit.
+// Generated from schemas/AggregateStat.json by codegen — do not edit.
 
 public struct AggregateStatDirection: RawRepresentable, Codable, Hashable, Sendable {
     public let rawValue: String

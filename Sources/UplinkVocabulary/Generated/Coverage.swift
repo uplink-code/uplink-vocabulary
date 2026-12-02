@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Coverage.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Coverage.json by codegen — do not edit.
 
 /// A single coverage line item on an insurance policy. Vertical-agnostic: works for auto (BIPD, comprehensive, collision), homeowners (dwelling, personal property, personal liability), renters, umbrella, life, watercraft, etc. Coverages either apply to the whole policy (roadside, umbrella liability, medical payments to others) or to a specific insured subject — a vehicle, dwelling, insured person, watercraft. `subjectId` carries the join key when the coverage is subject-scoped; nil means policy-level.
 public struct Coverage: VocabularyEntity {

@@ -1,4 +1,4 @@
-// Generated from vocabulary/schemas/Usage.json by vocabulary/codegen — do not edit.
+// Generated from schemas/Usage.json by codegen — do not edit.
 
 /// Metered use of something in one period against its allowance: data on a phone line, electricity on a meter, storage on a plan. Quantities are numeric in `unit`.
 public struct Usage: VocabularyEntity {
