@@ -1,6 +1,6 @@
 {
   "name": "@uplink-code/vocabulary",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Canonical types for data from Uplink connectors: JSON Schemas, zod schemas and TypeScript types.",
   "license": "MIT",
   "homepage": "https://docs.uplink.build/vocabulary/overview",
